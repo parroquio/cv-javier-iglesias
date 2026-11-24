@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" role="img" aria-label="Universidad Pública de Navarra (UPNA)">
+  <rect width="220" height="110" rx="16" fill="#ffffff"/>
+  <g fill="none" stroke="#9e1b34" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- u -->
+    <path d="M30 28v22c0 9.5 6.5 16 15.5 16S61 59.5 61 50V28"/>
+    <!-- p -->
+    <path d="M76 80V44c0-9.5 6.8-16.5 16-16.5s16 7 16 16.5-6.8 16.5-16 16.5c-5.5 0-10.2-2.4-13-6.2"/>
+    <!-- n -->
+    <path d="M123 65.5V43.5c0-9.2 6.5-16 15.5-16S154 34.3 154 43.5v22"/>
+    <!-- a -->
+    <path d="M192 28.5v37"/>
+    <path d="M192 47c0 9.8-6.8 17-16 17s-16-7.2-16-17 6.8-17 16-17 16 7.2 16 17z"/>
+  </g>
+  <text x="110" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.04em" fill="#333b42">Universidad Pública de Navarra</text>
+</svg>

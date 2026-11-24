@@ -1,48 +1,1119 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curriculum Vitae</title>
+  <title>Javier Iglesias Olloqui — Ingeniería Informática &amp; Ciberseguridad | CV</title>
+  <meta name="description"
+    content="Curriculum Vitae interactivo de Javier Iglesias Olloqui, estudiante de Ingeniería Informática en la Universidad Pública de Navarra (UPNA) con vocación de especialización en ciberseguridad, desarrollo de software (C/C++, Rust, Python, Flutter) y sistemas informáticos.">
+  <meta name="author" content="Javier Iglesias Olloqui">
+  <meta name="theme-color" content="#0c0f12">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Javier Iglesias Olloqui — Ingeniería Informática &amp; Ciberseguridad">
+  <meta property="og:description"
+    content="Estudiante de Ingeniería Informática en la UPNA · Desarrollo de Software, Sistemas y Ciberseguridad · Pamplona.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/profile.jpg">
+
+  <!-- Crisp Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0f12'/%3E%3Ctext x='28' y='43' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23f4f1ea'%3EJI%3C/text%3E%3Ccircle cx='50' cy='40' r='4.5' fill='%231bc58e'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Space Grotesk, Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
+    rel="stylesheet">
+
   <link rel="stylesheet" href="style/style.css">
 </head>
 
 <body>
-  <main class="cv">
-    <header class="cv-header">
-      <img class="cv-photo" src="img/profile.jpg" alt="Foto de perfil" width="140" height="140">
-      <div class="cv-intro">
-        <h1>Javier Iglesias Olloqui</h1>
-        <p class="cv-role">Estudiante de Ingeniería Informática · UPNA</p>
-        <p class="cv-bio">
-          Estudiante de Ingeniería Informática en la Universidad Pública de Navarra.
-          Mi objetivo es formarme para poder trabajar en el sector tecnológico y desarrollar mi carrera profesional en
-          el área de ciberseguridad.
-        </p>
-        <a class="btn-contact" href="mailto:iglesias.180520@e.unavarra.es">Contáctame</a>
-      </div>
-    </header>
+  <!-- Architectural Entrance Curtain -->
+  <div class="page-curtain" aria-hidden="true">
+    <div class="curtain-monogram">JI<span>.</span></div>
+  </div>
 
-    <section class="cv-section">
-      <h2>Formación</h2>
-      <ul>
-        <li>
-          <strong>Grado en Ingeniería Informática</strong> Universidad Pública
-          de Navarra (UPNA)
-        </li>
-      </ul>
+  <!-- Native CSS Scroll-Driven Top Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Atmospheric Light Canvas & Tactile Film Grain -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--primary"></div>
+    <div class="ambient-orb ambient-orb--warm"></div>
+  </div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-brand" id="nav-brand-link" aria-label="Javier Iglesias Olloqui — Inicio">
+          <span class="brand-mark" aria-hidden="true">JI</span>
+          <span class="brand-name">Javier Iglesias<span class="brand-dot">.</span></span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li>
+            <a href="#sobre-mi" class="nav-link" id="nav-link-about">
+              <span class="roll-text" data-text="Sobre mí"><span>Sobre mí</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="#educacion" class="nav-link" id="nav-link-edu">
+              <span class="roll-text" data-text="Educación"><span>Educación</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="#habilidades" class="nav-link" id="nav-link-skills">
+              <span class="roll-text" data-text="Habilidades"><span>Habilidades</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="#competencias" class="nav-link" id="nav-link-comp">
+              <span class="roll-text" data-text="Competencias"><span>Competencias</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="#contacto" class="nav-link" id="nav-link-contact">
+              <span class="roll-text" data-text="Contacto"><span>Contacto</span></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" id="btn-theme-toggle" aria-label="Cambiar entre modo oscuro y claro"
+            title="Cambiar tema">
+            <!-- Moon Icon -->
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <!-- Sun Icon -->
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
+          <a href="docs/cv%20javier%20iglesias.pdf" target="_blank" rel="noopener" class="nav-cv-btn" id="btn-nav-cv"
+            aria-label="Abrir Curriculum Vitae en PDF">
+            <span>CV PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </a>
+
+          <button type="button" class="mobile-toggle" id="btn-mobile-menu" aria-label="Abrir menú de navegación"
+            aria-expanded="false" aria-controls="nav-links">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Hero Editorial Typography & Actions -->
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>00 // Curriculum Vitae · Pamplona, Navarra</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="line-mask"><span class="line-inner" style="--line-i: 0">Javier</span></span>
+              <span class="line-mask"><span class="line-inner" style="--line-i: 1">Iglesias</span></span>
+              <span class="line-mask"><span class="line-inner serif-italic" style="--line-i: 2">Olloqui.</span></span>
+            </h1>
+
+            <div class="hero-role-row">
+              <span>Ingeniería Informática · UPNA</span>
+              <span class="role-divider" aria-hidden="true">/</span>
+              <span class="word-reel" aria-label="Áreas de interés: Ciberseguridad, Desarrollo de Software, Sistemas Informáticos, Apps con Flutter">
+                <span class="word-reel-track" aria-hidden="true">
+                  <span>Ciberseguridad</span>
+                  <span>Desarrollo de Software</span>
+                  <span>Sistemas Informáticos</span>
+                  <span>Apps con Flutter</span>
+                  <span>Ciberseguridad</span>
+                </span>
+              </span>
+            </div>
+
+            <p class="hero-bio">
+              Estudiante de <strong>Ingeniería Informática en la Universidad Pública de Navarra (UPNA)</strong> con la
+              firme vocación de especializarme en <strong>ciberseguridad</strong>. Combino una base técnica rigurosa en
+              desarrollo de software multiplataforma y lenguajes de sistemas con la formación analítica del
+              <strong>Bachillerato Internacional (IB)</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contacto" class="btn-magnetic btn-magnetic--primary" id="btn-hero-contact">
+                <span class="roll-text" data-text="Contactar ahora"><span>Contactar ahora</span></span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+
+              <a href="docs/cv%20javier%20iglesias.pdf" download="CV-Javier-Iglesias-Olloqui.pdf"
+                class="btn-magnetic btn-magnetic--secondary" id="btn-hero-pdf">
+                <span class="roll-text" data-text="Descargar CV (PDF)"><span>Descargar CV (PDF)</span></span>
+                <svg class="btn-icon btn-icon--down" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="hero-facts">
+              <div class="fact-item">
+                <span class="fact-value">2025 — Act.</span>
+                <span class="fact-label">Grado en Ing. Informática · UPNA</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-value">IB + C&amp;T</span>
+                <span class="fact-label">Doble Bachillerato · San Ignacio</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-value">Cambridge B2</span>
+                <span class="fact-label">First Certificate in English</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Interactive Portrait Stage -->
+          <div class="hero-visual">
+            <div class="portrait-stage" id="hero-stage">
+              <!-- Outer Slow Clockwise Orbital Ring -->
+              <svg class="orbit-ring orbit-ring--outer" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                <circle cx="200" cy="200" r="192" stroke="currentColor" stroke-width="1" stroke-dasharray="6 10" />
+                <circle cx="200" cy="8" r="4" fill="currentColor" />
+                <circle cx="200" cy="392" r="4" fill="currentColor" />
+              </svg>
+
+              <!-- Inner Counter-Clockwise Technical Arc Ring -->
+              <svg class="orbit-ring orbit-ring--inner" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                <circle cx="200" cy="200" r="176" stroke="currentColor" stroke-width="1.2" stroke-dasharray="84 140" />
+              </svg>
+
+              <!-- Studio Portrait Pass Card -->
+              <div class="portrait-card">
+                <div class="portrait-photo-wrap">
+                  <img src="img/profile.jpg" alt="Retrato de Javier Iglesias Olloqui" class="portrait-photo"
+                    width="477" height="662" fetchpriority="high">
+                </div>
+                <div class="portrait-meta">
+                  <span class="portrait-status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    UPNA · PAMPLONA
+                  </span>
+                  <span>ID // JIO-25</span>
+                </div>
+              </div>
+
+              <!-- 3D Parallax Floating Badges -->
+              <div class="floating-chip floating-chip--1" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>Ciberseguridad</span>
+              </div>
+
+              <div class="floating-chip floating-chip--2" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <span>Rust · C/C++ · Python</span>
+              </div>
+
+              <div class="floating-chip floating-chip--3" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+                <span>Flutter &amp; Sistemas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#sobre-mi" class="scroll-cue" id="link-scroll-cue">
+          <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-runner"></span></span>
+          <span>Desliza para explorar</span>
+        </a>
+      </div>
     </section>
 
-    <section class="cv-section">
-      <h2>Habilidades</h2>
-      <ul>
-        <li>Python, C/C++ y Rust.</li>
-        <li>Flutter (framework de desarrollo multiplataforma)</li>
-        <li>Redes y ciberseguridad.</li>
-      </ul>
+    <!-- ====================================================================
+         KINETIC INFINITE CSS MARQUEE
+         ==================================================================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Ingeniería Informática · UPNA <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Ciberseguridad &amp; Redes <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">C / C++ <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Rust <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Python <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Dart &amp; Flutter <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Sistemas Informáticos <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">AutoCAD <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Bachillerato Internacional (IB) <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Cambridge English B2 <span class="marquee-diamond"></span></span>
+      </div>
+      <div class="marquee-track">
+        <span class="marquee-item">Ingeniería Informática · UPNA <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Ciberseguridad &amp; Redes <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">C / C++ <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Rust <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Python <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Dart &amp; Flutter <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Sistemas Informáticos <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">AutoCAD <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Bachillerato Internacional (IB) <span class="marquee-diamond"></span></span>
+        <span class="marquee-item">Cambridge English B2 <span class="marquee-diamond"></span></span>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 01 — SOBRE MÍ & ENFOQUE
+         ==================================================================== -->
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-meta">
+            <span class="section-index">01 // Acerca de mí</span>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Vocación técnica &amp; <span class="serif-italic">visión de futuro</span></h2>
+            <p class="section-subtitle">
+              Desarrollo de software sólido, dominio de sistemas informáticos y pasión por la seguridad digital.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <article class="spotlight-card about-narrative reveal" style="--delay: 80ms">
+            <div>
+              <p class="about-lead">
+                Estudiante de Ingeniería Informática en la Universidad Pública de Navarra (UPNA) con la voluntad de
+                especializarme en <em>ciberseguridad</em> y construir tecnología fiable, eficiente y segura.
+              </p>
+              <p class="about-text">
+                Dispongo de las competencias exigidas por la UPNA tanto en el <strong>desarrollo de software</strong>
+                (desde lenguajes de bajo nivel y memoria segura como C/C++ y Rust hasta aplicaciones multiplataforma con
+                Dart y Flutter) como en la <strong>administración y mantenimiento de sistemas informáticos</strong> y
+                entornos virtualizados.
+              </p>
+            </div>
+
+            <div class="focus-pillars">
+              <div class="pillar-item">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <span class="pillar-title">Ciberseguridad</span>
+                <span class="pillar-desc">Objetivo central de carrera: protección de redes, sistemas y código seguro.</span>
+              </div>
+
+              <div class="pillar-item">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <path d="M8 21h8M12 17v4" />
+                  </svg>
+                </div>
+                <span class="pillar-title">Software &amp; Apps</span>
+                <span class="pillar-desc">Arquitectura limpia en C/C++, Rust, Python y desarrollo nativo con Flutter.</span>
+              </div>
+
+              <div class="pillar-item">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="8" rx="2" />
+                    <rect x="2" y="14" width="20" height="8" rx="2" />
+                    <line x1="6" y1="6" x2="6.01" y2="6" />
+                    <line x1="6" y1="18" x2="6.01" y2="18" />
+                  </svg>
+                </div>
+                <span class="pillar-title">Sistemas</span>
+                <span class="pillar-desc">Alto dominio en mantenimiento, virtualización (Parallels) y entornos multi-OS.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Animated Interactive Terminal Card -->
+          <aside class="terminal-card reveal" id="terminal-card" style="--delay: 180ms"
+            aria-label="Resumen técnico en formato consola">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="terminal-title">javier@upna:~/cv — zsh</span>
+              <button type="button" class="terminal-replay" id="btn-replay-terminal"
+                aria-label="Repetir animación de consola">
+                ↻ Replay
+              </button>
+            </div>
+
+            <div class="terminal-body">
+              <div class="term-line" style="--step: 1">
+                <span class="term-prompt">➜</span><span class="term-cmd">whoami --perfil</span>
+              </div>
+              <div class="term-line" style="--step: 2">
+                <span class="term-key">nombre:</span> <span class="term-val">"Javier Iglesias Olloqui"</span>
+              </div>
+              <div class="term-line" style="--step: 3">
+                <span class="term-key">ubicacion:</span> <span class="term-val">"Pamplona, Navarra (ES)"</span>
+              </div>
+              <div class="term-line" style="--step: 4">
+                <span class="term-key">grado:</span> <span class="term-val">"Ingeniería Informática @ UPNA"</span>
+              </div>
+              <div class="term-line" style="--step: 5">
+                <span class="term-key">especialidad_objetivo:</span> <span class="term-val">"Ciberseguridad"</span>
+              </div>
+              <div class="term-line" style="--step: 6">
+                <span class="term-prompt">➜</span><span class="term-cmd">ls ./lenguajes-y-herramientas</span>
+              </div>
+              <div class="term-line" style="--step: 7">
+                <span class="term-badge">C / C++</span>
+                <span class="term-badge">Rust</span>
+                <span class="term-badge">Python</span>
+                <span class="term-badge">Dart</span>
+                <span class="term-badge">Flutter</span>
+                <span class="term-badge">Parallels</span>
+                <span class="term-badge">AutoCAD</span>
+              </div>
+              <div class="term-line" style="--step: 8">
+                <span class="term-prompt">➜</span><span class="term-cmd">status --disponibilidad</span>
+                <span class="term-val"> · Listo para nuevos retos </span><span class="term-cursor"
+                  aria-hidden="true"></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02 — EDUCACIÓN & CERTIFICACIONES
+         ==================================================================== -->
+    <section class="section" id="educacion">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-meta">
+            <span class="section-index">02 // Trayectoria académica</span>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Educación &amp; <span class="serif-italic">certificaciones</span></h2>
+            <p class="section-subtitle">
+              Formación universitaria en ingeniería combinada con la exigencia internacional del Diploma IB y Cambridge.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <!-- 1. UPNA -->
+          <div class="timeline-item timeline-item--current reveal" style="--delay: 60ms">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="spotlight-card edu-card">
+              <div>
+                <div class="edu-top">
+                  <span class="edu-period">2025 — Actualidad</span>
+                  <span class="edu-tag">· En curso · Pamplona</span>
+                </div>
+                <h3 class="edu-degree">Grado en Ingeniería Informática</h3>
+                <p class="edu-school">Universidad Pública de Navarra (UPNA)</p>
+                <p class="edu-desc">
+                  Inicio del grado en 2025. Formación integral en programación, estructura de computadores, redes,
+                  desarrollo de software y mantenimiento de sistemas informáticos, con clara orientación hacia la
+                  ciberseguridad.
+                </p>
+              </div>
+              <div class="edu-logo-plate">
+                <img src="img/logo-upna.svg" alt="Logo Universidad Pública de Navarra (UPNA)" width="180" height="90">
+              </div>
+            </article>
+          </div>
+
+          <!-- 2. Bachillerato Internacional (IB) -->
+          <div class="timeline-item reveal" style="--delay: 130ms">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="spotlight-card edu-card">
+              <div>
+                <div class="edu-top">
+                  <span class="edu-period">2023 — 2025</span>
+                  <span class="edu-tag">· Programa del Diploma</span>
+                </div>
+                <h3 class="edu-degree">Bachillerato Internacional (IB) — Ciencias de la Ingeniería</h3>
+                <p class="edu-school">Colegio San Ignacio · Pamplona</p>
+                <p class="edu-desc">
+                  Programa del Diploma Internacional especializado en la rama de Ciencias de la Ingeniería, potenciando
+                  la investigación rigurosa, la resolución autónoma de problemas complejos y la mentalidad global.
+                </p>
+              </div>
+              <div class="edu-logo-plate edu-logo-plate--round">
+                <img src="img/log%20ib.jpeg" alt="Logo Bachillerato Internacional (IB)" width="410" height="410">
+              </div>
+            </article>
+          </div>
+
+          <!-- 3. Bachillerato de Ciencias y Tecnología -->
+          <div class="timeline-item reveal" style="--delay: 200ms">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="spotlight-card edu-card">
+              <div>
+                <div class="edu-top">
+                  <span class="edu-period">2023 — 2025</span>
+                  <span class="edu-tag">· Modalidad Tecnológica</span>
+                </div>
+                <h3 class="edu-degree">Bachillerato de Ciencias y Tecnología</h3>
+                <p class="edu-school">Colegio San Ignacio · Pamplona</p>
+                <p class="edu-desc">
+                  Cursado simultáneamente junto al Diploma IB, consolidando una base profunda en matemáticas avanzadas,
+                  física, tecnología industrial y expresión gráfica técnica asistida por ordenador (AutoCAD).
+                </p>
+              </div>
+              <div class="edu-logo-plate edu-logo-plate--tech" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4. First Certificate in English (B2) -->
+          <div class="timeline-item reveal" style="--delay: 270ms">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="spotlight-card edu-card">
+              <div>
+                <div class="edu-top">
+                  <span class="edu-period">Certificación Oficial</span>
+                  <span class="edu-tag">· Nivel B2 MCER</span>
+                </div>
+                <h3 class="edu-degree">First Certificate in English (FCE — B2)</h3>
+                <p class="edu-school">Cambridge Assessment English</p>
+                <p class="edu-desc">
+                  Acreditación internacional de fluidez oral y escrita en lengua inglesa para entornos académicos,
+                  documentación técnica de ingeniería y colaboración internacional.
+                </p>
+              </div>
+              <div class="edu-logo-plate">
+                <img src="img/logo%20cambridge.jpeg" alt="Logo Cambridge Assessment English" width="202" height="277">
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 03 — HABILIDADES TÉCNICAS
+         ==================================================================== -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-meta">
+            <span class="section-index">03 // Stack tecnológico</span>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Habilidades &amp; <span class="serif-italic">herramientas</span></h2>
+            <p class="section-subtitle">
+              Lenguajes de programación, frameworks multiplataforma, diseño técnico y administración de sistemas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Category Filter -->
+        <div class="skill-filters reveal" role="tablist" aria-label="Filtrar habilidades por categoría">
+          <button type="button" class="filter-btn is-active" id="filter-all" data-filter="all" role="tab"
+            aria-selected="true">Todas</button>
+          <button type="button" class="filter-btn" id="filter-lang" data-filter="lang" role="tab"
+            aria-selected="false">Lenguajes</button>
+          <button type="button" class="filter-btn" id="filter-dev" data-filter="dev" role="tab"
+            aria-selected="false">Frameworks &amp; CAD</button>
+          <button type="button" class="filter-btn" id="filter-sys" data-filter="sys" role="tab"
+            aria-selected="false">Sistemas &amp; Seguridad</button>
+        </div>
+
+        <div class="skills-grid reveal" id="skills-grid">
+          <!-- 1. C / C++ -->
+          <article class="spotlight-card skill-card" data-category="lang" style="--delay: 40ms">
+            <div class="skill-head">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                  <line x1="14" y1="4" x2="10" y2="20" />
+                </svg>
+              </div>
+              <span class="skill-cat">Lenguajes</span>
+            </div>
+            <h3 class="skill-name">C / C++</h3>
+            <p class="skill-desc">
+              Programación estructurada y orientada a objetos, control directo de memoria, algoritmos y alto rendimiento.
+            </p>
+            <div class="skill-meter-wrap">
+              <div class="skill-meter-labels">
+                <span>Sistemas &amp; Algoritmia</span>
+                <span>Avanzado</span>
+              </div>
+              <div class="skill-meter-track">
+                <div class="skill-meter-fill" style="--level: 88%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Rust -->
+          <article class="spotlight-card skill-card" data-category="lang" style="--delay: 90ms">
+            <div class="skill-head">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </div>
+              <span class="skill-cat">Lenguajes</span>
+            </div>
+            <h3 class="skill-name">Rust</h3>
+            <p class="skill-desc">
+              Desarrollo de software seguro en memoria sin recolector de basura, clave para herramientas de sistemas y ciberseguridad.
+            </p>
+            <div class="skill-meter-wrap">
+              <div class="skill-meter-labels">
+                <span>Memory Safety</span>
+                <span>Sólido</span>
+              </div>
+              <div class="skill-meter-track">
+                <div class="skill-meter-fill" style="--level: 80%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Python -->
+          <article class="spotlight-card skill-card" data-category="lang" style="--delay: 140ms">
+            <div class="skill-head">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+              </div>
+              <span class="skill-cat">Lenguajes</span>
+            </div>
+            <h3 class="skill-name">Python</h3>
+            <p class="skill-desc">
+              Automatización, scripting técnico, tratamiento de datos y prototipado rápido de utilidades y análisis.
+            </p>
+            <div class="skill-meter-wrap">
+              <div class="skill-meter-labels">
+                <span>Scripting &amp; Lógica</span>
+                <span>Avanzado</span>
+              </div>
+              <div class="skill-meter-track">
+                <div class="skill-meter-fill" style="--level: 90%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Dart -->
+          <article class="spotlight-card skill-card" data-category="lang" style="--delay: 190ms">
+            <div class="skill-head">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </div>
+              <span class="skill-cat">Lenguajes</span>
+            </div>
+            <h3 class="skill-name">Dart</h3>
+            <p class="skill-desc">
+              Programación asíncrona moderna con tipado estático nulo-seguro para arquitecturas reactivas de cliente.
+            </p>
+            <div class="skill-meter-wrap">
+              <div class="skill-meter-labels">
+                <span>Tipado &amp; Async</span>
+                <span>Sólido</span>
+              </div>
+              <div class="skill-meter-track">
+                <div class="skill-meter-fill" style="--level: 84%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Flutter -->
+          <article class="spotlight-card skill-card" data-category="dev" style="--delay: 240ms">
+            <div class="skill-head">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+              </div>
+              <span class="skill-cat">Framework</span>
+            </div>
+            <h3 class="skill-name">Flutter Multiplataforma</h3>
+            <p class="skill-desc">
+              Construcción de aplicaciones nativas fluidas desde una única base de código para móvil, escritorio y web.
+            </p>
+            <div class="skill-meter-wrap">
+              <div class="skill-meter-labels">
+                <span>UI &amp; Multiplataforma</span>
+                <span>Avanzado</span>
+              </div>
+              <div class="skill-meter-track">
+                <div class="skill-meter-fill" style="--level: 85%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Ciberseguridad & Redes -->
+          <article class="spotlight-card skill-card" data-category="sys" style="--delay: 290ms">
+            <div class="skill-head">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <rect x="9" y="10" width="6" height="5" rx="1" />
+                  <path d="M10 10V8a2 2 0 1 1 4 0v2" />
+                </svg>
+              </div>
+              <span class="skill-cat">Seguridad</span>
+            </div>
+            <h3 class="skill-name">Redes &amp; Ciberseguridad</h3>
+            <p class="skill-desc">
+              Fundamentos de redes, endurecimiento de sistemas, buenas prácticas de seguridad y formación continua en el sector.
+            </p>
+            <div class="skill-meter-wrap">
+              <div class="skill-meter-labels">
+                <span>Especialización Activa</span>
+                <span>En foco</span>
+              </div>
+              <div class="skill-meter-track">
+                <div class="skill-meter-fill" style="--level: 86%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Sistemas Informáticos & Parallels -->
+          <article class="spotlight-card skill-card" data-category="sys" style="--delay: 340ms">
+            <div class="skill-head">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </div>
+              <span class="skill-cat">Sistemas</span>
+            </div>
+            <h3 class="skill-name">Sistemas &amp; Parallels</h3>
+            <p class="skill-desc">
+              Alto conocimiento en manejo y mantenimiento de sistemas informáticos, entornos virtualizados con Parallels y sistemas operativos.
+            </p>
+            <div class="skill-meter-wrap">
+              <div class="skill-meter-labels">
+                <span>Administración &amp; VM</span>
+                <span>Experto</span>
+              </div>
+              <div class="skill-meter-track">
+                <div class="skill-meter-fill" style="--level: 92%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. AutoCAD -->
+          <article class="spotlight-card skill-card" data-category="dev" style="--delay: 390ms">
+            <div class="skill-head">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M2 20h20" />
+                  <path d="M5 20L12 4l7 16" />
+                  <path d="M8.5 13h7" />
+                </svg>
+              </div>
+              <span class="skill-cat">Diseño CAD</span>
+            </div>
+            <h3 class="skill-name">AutoCAD</h3>
+            <p class="skill-desc">
+              Diseño técnico asistido por ordenador, delineación de precisión, planos y geometría aplicada a la ingeniería.
+            </p>
+            <div class="skill-meter-wrap">
+              <div class="skill-meter-labels">
+                <span>Modelado Técnico</span>
+                <span>Avanzado</span>
+              </div>
+              <div class="skill-meter-track">
+                <div class="skill-meter-fill" style="--level: 83%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. Microsoft Office -->
+          <article class="spotlight-card skill-card" data-category="sys" style="--delay: 440ms">
+            <div class="skill-head">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                  <line x1="8" y1="17" x2="13" y2="17" />
+                </svg>
+              </div>
+              <span class="skill-cat">Productividad</span>
+            </div>
+            <h3 class="skill-name">Microsoft Office</h3>
+            <p class="skill-desc">
+              Dominio avanzado de la suite ofimática para informes técnicos, análisis en hojas de cálculo y presentaciones ejecutivas.
+            </p>
+            <div class="skill-meter-wrap">
+              <div class="skill-meter-labels">
+                <span>Ofimática Técnica</span>
+                <span>Experto</span>
+              </div>
+              <div class="skill-meter-track">
+                <div class="skill-meter-fill" style="--level: 94%"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 04 — COMPETENCIAS PERSONALES (Kinetic Accordion)
+         ==================================================================== -->
+    <section class="section" id="competencias">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-meta">
+            <span class="section-index">04 // Competencias personales</span>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Actitud &amp; <span class="serif-italic">valores humanos</span></h2>
+            <p class="section-subtitle">
+              Pasa el cursor sobre cada tarjeta para desplegar las competencias transversales que definen mi forma de trabajar.
+            </p>
+          </div>
+        </div>
+
+        <div class="competencies-accordion reveal" id="competencies-accordion">
+          <!-- 01 -->
+          <article class="comp-panel is-expanded" id="comp-panel-1" tabindex="0">
+            <div class="comp-top">
+              <span class="comp-num">01</span>
+              <div class="comp-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+            </div>
+            <span class="comp-spine-label" aria-hidden="true">Trabajo en equipo</span>
+            <div class="comp-bottom">
+              <h3 class="comp-title">Trabajo en equipo</h3>
+              <p class="comp-detail">
+                Comunicación clara, escucha activa y coordinación eficaz en proyectos colaborativos de ingeniería y desarrollo.
+              </p>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="comp-panel" id="comp-panel-2" tabindex="0">
+            <div class="comp-top">
+              <span class="comp-num">02</span>
+              <div class="comp-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+            </div>
+            <span class="comp-spine-label" aria-hidden="true">Responsabilidad</span>
+            <div class="comp-bottom">
+              <h3 class="comp-title">Responsabilidad</h3>
+              <p class="comp-detail">
+                Compromiso constante con la calidad técnica, el cumplimiento de plazos y el rigor en cada entrega académica o personal.
+              </p>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="comp-panel" id="comp-panel-3" tabindex="0">
+            <div class="comp-top">
+              <span class="comp-num">03</span>
+              <div class="comp-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </div>
+            </div>
+            <span class="comp-spine-label" aria-hidden="true">Iniciativa</span>
+            <div class="comp-bottom">
+              <h3 class="comp-title">Iniciativa</h3>
+              <p class="comp-detail">
+                Curiosidad autodidacta para investigar tecnologías emergentes como Rust, Flutter y retos prácticos de seguridad informática.
+              </p>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="comp-panel" id="comp-panel-4" tabindex="0">
+            <div class="comp-top">
+              <span class="comp-num">04</span>
+              <div class="comp-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+              </div>
+            </div>
+            <span class="comp-spine-label" aria-hidden="true">Pensamiento crítico</span>
+            <div class="comp-bottom">
+              <h3 class="comp-title">Pensamiento crítico</h3>
+              <p class="comp-detail">
+                Capacidad analítica forjada en el Diploma IB para descomponer problemas complejos, evaluar riesgos y diseñar soluciones óptimas.
+              </p>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="comp-panel" id="comp-panel-5" tabindex="0">
+            <div class="comp-top">
+              <span class="comp-num">05</span>
+              <div class="comp-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10" />
+                  <polyline points="1 20 1 14 7 14" />
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                </svg>
+              </div>
+            </div>
+            <span class="comp-spine-label" aria-hidden="true">Adaptabilidad</span>
+            <div class="comp-bottom">
+              <h3 class="comp-title">Adaptabilidad</h3>
+              <p class="comp-detail">
+                Versatilidad para aprender con rapidez nuevos lenguajes, paradigmas, sistemas operativos y flujos de trabajo cambiantes.
+              </p>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="comp-panel" id="comp-panel-6" tabindex="0">
+            <div class="comp-top">
+              <span class="comp-num">06</span>
+              <div class="comp-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </div>
+            </div>
+            <span class="comp-spine-label" aria-hidden="true">Prácticas en voluntariado</span>
+            <div class="comp-bottom">
+              <h3 class="comp-title">Prácticas en voluntariado</h3>
+              <p class="comp-detail">
+                Experiencia activa en iniciativas solidarias, aportando empatía, compromiso social y vocación de servicio a la comunidad.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 05 — CONTACTO
+         ==================================================================== -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="contact-showcase reveal">
+          <div class="contact-grid">
+            <div>
+              <div class="section-meta">
+                <span class="section-index">05 // Contacto directo</span>
+              </div>
+              <h2 class="contact-heading">
+                Construyamos el futuro <span class="serif-italic">digital</span> juntos.
+              </h2>
+              <p class="contact-copy">
+                Disponible para prácticas formativas, proyectos tecnológicos, iniciativas universitarias y colaboraciones
+                en desarrollo de software o ciberseguridad en Pamplona y en remoto.
+              </p>
+
+              <div class="contact-cta-row">
+                <a href="mailto:jiglesiasolloqui@gmail.com" class="btn-magnetic btn-magnetic--primary"
+                  id="btn-contact-email">
+                  <span class="roll-text" data-text="Enviar correo"><span>Enviar correo</span></span>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+
+                <a href="docs/cv%20javier%20iglesias.pdf" target="_blank" rel="noopener"
+                  class="btn-magnetic btn-magnetic--secondary" id="btn-contact-pdf">
+                  <span class="roll-text" data-text="Ver CV original (PDF)"><span>Ver CV original (PDF)</span></span>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-cards">
+              <!-- Email Tile + One-Click Copy -->
+              <div class="contact-tile">
+                <a href="mailto:jiglesiasolloqui@gmail.com" class="contact-tile-left" id="link-email-direct">
+                  <span class="contact-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-tile-label">Correo electrónico</span>
+                    <span class="contact-tile-value">jiglesiasolloqui@gmail.com</span>
+                  </span>
+                </a>
+                <button type="button" class="copy-chip" id="btn-copy-email"
+                  data-copy="jiglesiasolloqui@gmail.com" aria-label="Copiar dirección de correo electrónico">
+                  Copiar
+                </button>
+              </div>
+
+              <!-- Phone Tile -->
+              <a href="tel:+34649523581" class="contact-tile" id="link-phone">
+                <span class="contact-tile-left">
+                  <span class="contact-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-tile-label">Teléfono</span>
+                    <span class="contact-tile-value">+34 649 523 581</span>
+                  </span>
+                </span>
+                <span class="copy-chip" aria-hidden="true">Llamar ↗</span>
+              </a>
+
+              <!-- Location Tile -->
+              <div class="contact-tile">
+                <div class="contact-tile-left">
+                  <span class="contact-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-tile-label">Ubicación</span>
+                    <span class="contact-tile-value">Pamplona, Navarra · España</span>
+                  </span>
+                </div>
+                <span class="copy-chip" aria-hidden="true">42.81° N</span>
+              </div>
+
+              <!-- GitHub Tile -->
+              <a href="https://github.com/parroquio" target="_blank" rel="noopener" class="contact-tile"
+                id="link-github">
+                <span class="contact-tile-left">
+                  <span class="contact-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-tile-label">Repositorio &amp; Código</span>
+                    <span class="contact-tile-value">github.com/parroquio</span>
+                  </span>
+                </span>
+                <span class="copy-chip" aria-hidden="true">Perfil ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Javier Iglesias Olloqui · Ingeniería Informática (UPNA) · Pamplona</span>
+        <div class="footer-links">
+          <a href="mailto:iglesias.180520@e.unavarra.es" id="link-upna-email">Correo UPNA</a>
+          <a href="docs/cv%20javier%20iglesias.pdf" target="_blank" rel="noopener" id="link-footer-pdf">CV en PDF</a>
+          <button type="button" class="back-top-btn" id="btn-back-top" aria-label="Volver arriba">
+            <span>Subir</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 
 </html>

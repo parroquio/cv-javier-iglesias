@@ -1431,34 +1431,46 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 4.25rem 0 1.25rem;
+  padding: 5.1rem 0 2.75rem;
 }
 
 .section--about-sticky .section-header {
-  margin-bottom: clamp(1rem, 1.8vw, 1.45rem);
+  margin-bottom: clamp(0.85rem, 1.5vw, 1.25rem);
+}
+
+.section--about-sticky .section-meta {
+  margin-bottom: 0.65rem;
+}
+
+.section--about-sticky .section-title {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+}
+
+.section--about-sticky .section-subtitle {
+  font-size: 0.9rem;
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
-  gap: 1.75rem;
+  gap: 1.65rem;
   align-items: stretch;
 }
 
 .about-narrative {
-  padding: clamp(1.4rem, 2.4vw, 2rem);
+  padding: clamp(1.25rem, 2.1vw, 1.7rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.3rem;
+  gap: 1.05rem;
 }
 
 .about-lead {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.68rem;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.75vw, 1.42rem);
+  font-size: clamp(1.06rem, 1.5vw, 1.28rem);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.38;
   letter-spacing: -0.02em;
   color: var(--text-primary);
 }
@@ -1473,14 +1485,15 @@ button {
 .about-text {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.91rem;
+  line-height: 1.58;
 }
 
 .focus-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-  padding-top: 1.15rem;
+  gap: 0.85rem;
+  padding-top: 0.95rem;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -1518,8 +1531,8 @@ button {
 }
 
 .pillar-desc {
-  font-size: 0.79rem;
-  line-height: 1.45;
+  font-size: 0.77rem;
+  line-height: 1.42;
   color: var(--text-muted);
 }
 
@@ -1533,7 +1546,7 @@ button {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  min-height: 350px;
+  min-height: 320px;
 }
 
 .terminal-bar {
@@ -1541,7 +1554,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.8rem 1.1rem;
+  padding: 0.72rem 1.05rem;
   background: hsla(212, 22%, 11%, 0.92);
 }
 
@@ -1601,14 +1614,14 @@ button {
 }
 
 .terminal-body {
-  padding: 1.35rem 1.4rem 1.2rem;
+  padding: 1.1rem 1.25rem 0.95rem;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.78;
+  font-size: 0.78rem;
+  line-height: 1.66;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.42rem;
+  gap: 0.36rem;
 }
 
 .term-line {

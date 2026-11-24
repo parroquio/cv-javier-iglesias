@@ -181,6 +181,10 @@ button {
   border-radius: 6px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .serif-italic {
   font-family: var(--font-serif);
   font-style: italic;
@@ -1423,38 +1427,38 @@ button {
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 620px;
+  min-height: 600px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 4.5rem 0 1.5rem;
+  padding: 4.25rem 0 1.25rem;
 }
 
 .section--about-sticky .section-header {
-  margin-bottom: clamp(1.25rem, 2.2vw, 1.85rem);
+  margin-bottom: clamp(1rem, 1.8vw, 1.45rem);
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
-  gap: 2rem;
+  gap: 1.75rem;
   align-items: stretch;
 }
 
 .about-narrative {
-  padding: clamp(1.75rem, 3vw, 2.5rem);
+  padding: clamp(1.4rem, 2.4vw, 2rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.8rem;
+  gap: 1.3rem;
 }
 
 .about-lead {
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
   font-family: var(--font-display);
-  font-size: clamp(1.22rem, 1.9vw, 1.52rem);
+  font-size: clamp(1.15rem, 1.75vw, 1.42rem);
   font-weight: 500;
-  line-height: 1.42;
+  line-height: 1.4;
   letter-spacing: -0.02em;
   color: var(--text-primary);
 }
@@ -1469,14 +1473,14 @@ button {
 .about-text {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
 }
 
 .focus-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
-  padding-top: 1.4rem;
+  padding-top: 1.15rem;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -1529,7 +1533,7 @@ button {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  min-height: 380px;
+  min-height: 350px;
 }
 
 .terminal-bar {

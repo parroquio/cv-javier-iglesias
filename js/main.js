@@ -161,12 +161,81 @@
   const TOTAL_UNITS = TERMINAL_SCRIPT.reduce((acc, line) => acc + getLineWeight(line), 0);
   let lastRenderedUnits = -1;
   let replayRaf = null;
+  let lineNodes = [];
+  let idleCursorLine = null;
+  let lastBadgeCount = 0;
 
-  const escapeHtml = (str) =>
-    str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const ensureTerminalNodes = () => {
+    if (!terminalBody || lineNodes.length > 0) return;
+    terminalBody.innerHTML = "";
+
+    idleCursorLine = document.createElement("div");
+    idleCursorLine.className = "term-line";
+    idleCursorLine.innerHTML =
+      '<span class="term-prompt">➜</span><span class="term-cursor" aria-hidden="true"></span>';
+    terminalBody.appendChild(idleCursorLine);
+
+    lineNodes = TERMINAL_SCRIPT.map((line) => {
+      const row = document.createElement("div");
+      row.className = "term-line";
+      row.hidden = true;
+
+      if (line.type === "cmd") {
+        const p = document.createElement("span");
+        p.className = "term-prompt";
+        p.textContent = "➜";
+        const c = document.createElement("span");
+        c.className = "term-cmd";
+        const cur = document.createElement("span");
+        cur.className = "term-cursor";
+        cur.setAttribute("aria-hidden", "true");
+        cur.hidden = true;
+        row.append(p, c, cur);
+        row._refs = { c, cur };
+      } else if (line.type === "kv") {
+        const k = document.createElement("span");
+        k.className = "term-key";
+        const v = document.createElement("span");
+        v.className = "term-val";
+        const cur = document.createElement("span");
+        cur.className = "term-cursor";
+        cur.setAttribute("aria-hidden", "true");
+        cur.hidden = true;
+        row.append(k, v, cur);
+        row._refs = { k, v, cur };
+      } else if (line.type === "badges") {
+        const list = document.createElement("span");
+        const cur = document.createElement("span");
+        cur.className = "term-cursor";
+        cur.setAttribute("aria-hidden", "true");
+        cur.hidden = true;
+        row.append(list, cur);
+        row._refs = { list, cur };
+      } else if (line.type === "status") {
+        const p = document.createElement("span");
+        p.className = "term-prompt";
+        p.textContent = "➜";
+        const c = document.createElement("span");
+        c.className = "term-cmd";
+        const v = document.createElement("span");
+        v.className = "term-val";
+        const cur = document.createElement("span");
+        cur.className = "term-cursor";
+        cur.setAttribute("aria-hidden", "true");
+        cur.hidden = true;
+        row.append(p, c, v, cur);
+        row._refs = { c, v, cur };
+      }
+
+      terminalBody.appendChild(row);
+      return row;
+    });
+  };
 
   const renderTerminalAt = (progress) => {
     if (!terminalBody) return;
+    ensureTerminalNodes();
+
     const clamped = Math.min(Math.max(progress, 0), 1);
     const units = Math.round(clamped * TOTAL_UNITS);
 
@@ -192,55 +261,68 @@
     lastRenderedUnits = units;
 
     if (units === 0) {
-      terminalBody.innerHTML =
-        '<div class="term-line"><span class="term-prompt">➜</span><span class="term-cursor" aria-hidden="true"></span></div>';
+      idleCursorLine.hidden = false;
+      lineNodes.forEach((row) => {
+        row.hidden = true;
+      });
+      if (lastBadgeCount > 0) {
+        const badgesIdx = TERMINAL_SCRIPT.findIndex((l) => l.type === "badges");
+        if (badgesIdx !== -1) lineNodes[badgesIdx]._refs.list.innerHTML = "";
+        lastBadgeCount = 0;
+      }
       return;
     }
 
+    idleCursorLine.hidden = true;
     let remaining = units;
-    const htmlParts = [];
 
     for (let i = 0; i < TERMINAL_SCRIPT.length; i += 1) {
       const line = TERMINAL_SCRIPT[i];
+      const row = lineNodes[i];
       const weight = getLineWeight(line);
-      if (remaining <= 0) break;
 
+      if (remaining <= 0) {
+        row.hidden = true;
+        if (line.type === "badges" && lastBadgeCount > 0) {
+          row._refs.list.innerHTML = "";
+          lastBadgeCount = 0;
+        }
+        continue;
+      }
+
+      row.hidden = false;
       const take = Math.min(remaining, weight);
       const isLastActive = remaining <= weight;
-      const cursor = isLastActive ? '<span class="term-cursor" aria-hidden="true"></span>' : "";
+      row._refs.cur.hidden = !isLastActive;
 
       if (line.type === "cmd") {
-        const txt = escapeHtml(line.text.slice(0, take));
-        htmlParts.push(
-          `<div class="term-line"><span class="term-prompt">➜</span><span class="term-cmd">${txt}</span>${cursor}</div>`
-        );
+        row._refs.c.textContent = line.text.slice(0, take);
       } else if (line.type === "kv") {
-        const keyPart = escapeHtml(line.key.slice(0, Math.min(take, line.key.length)));
+        row._refs.k.textContent = line.key.slice(0, Math.min(take, line.key.length));
         const valChars = Math.max(0, take - line.key.length);
-        const valPart = escapeHtml(line.val.slice(0, valChars));
-        htmlParts.push(
-          `<div class="term-line"><span class="term-key">${keyPart}</span><span class="term-val">${valPart}</span>${cursor}</div>`
-        );
+        row._refs.v.textContent = line.val.slice(0, valChars);
       } else if (line.type === "badges") {
         const count = Math.min(line.items.length, Math.ceil(take / 4));
-        const badges = line.items
-          .slice(0, count)
-          .map((item) => `<span class="term-badge">${escapeHtml(item)}</span>`)
-          .join("");
-        htmlParts.push(`<div class="term-line">${badges}${cursor}</div>`);
+        const list = row._refs.list;
+        while (lastBadgeCount < count) {
+          const badge = document.createElement("span");
+          badge.className = "term-badge";
+          badge.textContent = line.items[lastBadgeCount];
+          list.appendChild(badge);
+          lastBadgeCount += 1;
+        }
+        while (lastBadgeCount > count) {
+          if (list.lastElementChild) list.removeChild(list.lastElementChild);
+          lastBadgeCount -= 1;
+        }
       } else if (line.type === "status") {
-        const cmdPart = escapeHtml(line.cmd.slice(0, Math.min(take, line.cmd.length)));
+        row._refs.c.textContent = line.cmd.slice(0, Math.min(take, line.cmd.length));
         const valChars = Math.max(0, take - line.cmd.length);
-        const valPart = escapeHtml(line.val.slice(0, valChars));
-        htmlParts.push(
-          `<div class="term-line"><span class="term-prompt">➜</span><span class="term-cmd">${cmdPart}</span><span class="term-val">${valPart}</span>${cursor}</div>`
-        );
+        row._refs.v.textContent = line.val.slice(0, valChars);
       }
 
       remaining -= weight;
     }
-
-    terminalBody.innerHTML = htmlParts.join("");
   };
 
   const updateTerminalFromScroll = () => {

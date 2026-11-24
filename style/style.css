@@ -1422,15 +1422,16 @@ button {
 .about-sticky-frame {
   position: sticky;
   top: 0;
-  min-height: 100svh;
+  height: 100svh;
+  min-height: 620px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 6.2rem 0 3.2rem;
+  padding: 4.5rem 0 1.5rem;
 }
 
 .section--about-sticky .section-header {
-  margin-bottom: clamp(1.8rem, 3vw, 2.6rem);
+  margin-bottom: clamp(1.25rem, 2.2vw, 1.85rem);
 }
 
 .about-grid {

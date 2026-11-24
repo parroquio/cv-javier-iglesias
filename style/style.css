@@ -1,0 +1,107 @@
+/* Plantilla básica de CV personal — Práctica 11 Git */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background: #f4f6f8;
+}
+
+.cv {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.cv-header {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #007854;
+}
+
+.cv-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #007854;
+  flex-shrink: 0;
+}
+
+.cv-intro h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  color: #005a3c;
+}
+
+.cv-role {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.cv-bio {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.cv-email a {
+  color: #007854;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cv-email a:hover {
+  text-decoration: underline;
+}
+
+.cv-section {
+  margin-bottom: 1.5rem;
+}
+
+.cv-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: #005a3c;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 0.25rem;
+}
+
+.cv-section ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.cv-section li {
+  margin-bottom: 0.35rem;
+}
+
+/* Botón de contacto (feature en rama experimental) */
+.btn-contact {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #007854;
+  color: #fff !important;
+  text-decoration: none !important;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-contact:hover {
+  background: #005a3c;
+}

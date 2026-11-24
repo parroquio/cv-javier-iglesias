@@ -1843,19 +1843,27 @@ button {
   max-width: 64ch;
 }
 
-/* Crisp Uniform Rounded-Rectangle Institution Logo Plates */
+/* Crisp Centered Institution Logo Plates */
 .edu-logo-plate {
-  width: 108px;
-  height: 82px;
+  width: 118px;
+  height: 108px;
   border-radius: 14px;
   background: #ffffff;
   border: 1px solid hsla(210, 20%, 15%, 0.1);
-  padding: 0.55rem;
-  display: grid;
-  place-items: center;
+  padding: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.22);
   overflow: hidden;
   transition: transform 0.45s var(--ease-spring), box-shadow 0.35s ease;
+}
+
+.edu-logo-plate--round {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  padding: 0.45rem;
 }
 
 .edu-card:hover .edu-logo-plate {
@@ -1863,9 +1871,19 @@ button {
 }
 
 .edu-logo-plate img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.edu-logo-plate--round img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* --------------------------------------------------------------------------

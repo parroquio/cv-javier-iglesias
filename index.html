@@ -14,7 +14,7 @@
   <script>
     (function () {
       var saved = null;
-      try { saved = localStorage.getItem("cv-javier-theme"); } catch (e) {}
+      try { saved = localStorage.getItem("cv-javier-theme"); } catch (e) { }
       var systemTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       var theme = (saved === "light" || saved === "dark") ? saved : systemTheme;
       document.documentElement.setAttribute("data-theme", theme);
@@ -101,8 +101,8 @@
         </ul>
 
         <div class="nav-actions">
-          <button type="button" class="theme-toggle" id="btn-theme-toggle" aria-label="Cambiar entre modo oscuro y claro"
-            title="Cambiar tema">
+          <button type="button" class="theme-toggle" id="btn-theme-toggle"
+            aria-label="Cambiar entre modo oscuro y claro" title="Cambiar tema">
             <!-- Moon Icon -->
             <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -150,7 +150,8 @@
             <div class="hero-role-row">
               <span>Ingeniería Informática · UPNA</span>
               <span class="role-divider" aria-hidden="true">/</span>
-              <span class="word-reel" aria-label="Áreas de interés: Ciberseguridad, Desarrollo de Software, Sistemas Informáticos, Apps con Flutter">
+              <span class="word-reel"
+                aria-label="Áreas de interés: Ciberseguridad, Desarrollo de Software, Sistemas Informáticos, Apps con Flutter">
                 <span class="word-reel-track" aria-hidden="true">
                   <span>Ciberseguridad</span>
                   <span>Desarrollo de Software</span>
@@ -212,8 +213,8 @@
               <!-- Studio Portrait Pass Card -->
               <div class="portrait-card">
                 <div class="portrait-photo-wrap">
-                  <img src="img/profile.jpg" alt="Retrato de Javier Iglesias Olloqui" class="portrait-photo"
-                    width="477" height="662" fetchpriority="high">
+                  <img src="img/profile.jpg" alt="Retrato de Javier Iglesias Olloqui" class="portrait-photo" width="477"
+                    height="662" fetchpriority="high">
                 </div>
                 <div class="portrait-meta">
                   <span class="portrait-status">
@@ -322,8 +323,10 @@
                     especializarme en <em>ciberseguridad</em> y construir tecnología fiable, eficiente y segura.
                   </p>
                   <p class="about-text">
-                    Dispongo de las competencias exigidas por la UPNA tanto en el <strong>desarrollo de software</strong>
-                    (desde lenguajes de bajo nivel y memoria segura como C/C++ y Rust hasta aplicaciones multiplataforma con
+                    Dispongo de las competencias exigidas por la UPNA tanto en el <strong>desarrollo de
+                      software</strong>
+                    (desde lenguajes de bajo nivel y memoria segura como C/C++ y Rust hasta aplicaciones multiplataforma
+                    con
                     Dart y Flutter) como en la <strong>administración y mantenimiento de sistemas informáticos</strong>,
                     contenedores e hipervisores.
                   </p>
@@ -339,7 +342,8 @@
                       </svg>
                     </div>
                     <span class="pillar-title">Ciberseguridad</span>
-                    <span class="pillar-desc">Objetivo central de carrera: protección de redes, sistemas y código seguro.</span>
+                    <span class="pillar-desc">Objetivo central de carrera: protección de redes, sistemas y código
+                      seguro.</span>
                   </div>
 
                   <div class="pillar-item">
@@ -351,7 +355,8 @@
                       </svg>
                     </div>
                     <span class="pillar-title">Software &amp; Apps</span>
-                    <span class="pillar-desc">Arquitectura limpia en C/C++, Rust, Python y desarrollo nativo con Flutter.</span>
+                    <span class="pillar-desc">Arquitectura limpia en C/C++, Rust, Python y desarrollo nativo con
+                      Flutter.</span>
                   </div>
 
                   <div class="pillar-item">
@@ -365,7 +370,8 @@
                       </svg>
                     </div>
                     <span class="pillar-title">Sistemas</span>
-                    <span class="pillar-desc">Dominio en hipervisores (VMware), contenedores Docker y entornos multi-OS.</span>
+                    <span class="pillar-desc">Dominio en hipervisores (VMware), contenedores Docker y entornos
+                      multi-OS.</span>
                   </div>
                 </div>
               </article>
@@ -386,11 +392,16 @@
 
                 <div class="terminal-body" id="terminal-body">
                   <noscript>
-                    <div class="term-line is-shown"><span class="term-prompt">➜</span><span class="term-cmd">whoami --perfil</span></div>
-                    <div class="term-line is-shown"><span class="term-key">nombre:</span> <span class="term-val">"Javier Iglesias Olloqui"</span></div>
-                    <div class="term-line is-shown"><span class="term-key">ubicacion:</span> <span class="term-val">"Pamplona, Navarra (ES)"</span></div>
-                    <div class="term-line is-shown"><span class="term-key">grado:</span> <span class="term-val">"Ingeniería Informática @ UPNA"</span></div>
-                    <div class="term-line is-shown"><span class="term-key">especialidad_objetivo:</span> <span class="term-val">"Ciberseguridad"</span></div>
+                    <div class="term-line is-shown"><span class="term-prompt">➜</span><span class="term-cmd">whoami
+                        --perfil</span></div>
+                    <div class="term-line is-shown"><span class="term-key">nombre:</span> <span class="term-val">"Javier
+                        Iglesias Olloqui"</span></div>
+                    <div class="term-line is-shown"><span class="term-key">ubicacion:</span> <span
+                        class="term-val">"Pamplona, Navarra (ES)"</span></div>
+                    <div class="term-line is-shown"><span class="term-key">grado:</span> <span
+                        class="term-val">"Ingeniería Informática @ UPNA"</span></div>
+                    <div class="term-line is-shown"><span class="term-key">especialidad_objetivo:</span> <span
+                        class="term-val">"Ciberseguridad"</span></div>
                   </noscript>
                 </div>
 
@@ -445,7 +456,8 @@
                 </p>
               </div>
               <div class="edu-logo-plate">
-                <img src="img/logo%20upna.png" alt="Logo Universidad Pública de Navarra (UPNA)" width="1181" height="627">
+                <img src="img/logo%20upna.png" alt="Logo Universidad Pública de Navarra (UPNA)" width="1181"
+                  height="627">
               </div>
             </article>
           </div>
@@ -533,7 +545,8 @@
           <div class="section-title-row">
             <h2 class="section-title">Habilidades &amp; <span class="serif-italic">herramientas</span></h2>
             <p class="section-subtitle">
-              Lenguajes de programación, frameworks multiplataforma, contenedores e hipervisores y administración de sistemas.
+              Lenguajes de programación, frameworks multiplataforma, contenedores e hipervisores y administración de
+              sistemas.
             </p>
           </div>
         </div>
@@ -561,7 +574,8 @@
             </div>
             <h3 class="skill-name">C / C++</h3>
             <p class="skill-desc">
-              Programación estructurada y orientada a objetos, control directo de memoria, algoritmos y alto rendimiento.
+              Programación estructurada y orientada a objetos, control directo de memoria, algoritmos y alto
+              rendimiento.
             </p>
             <div class="skill-meter-wrap">
               <div class="skill-meter-labels">
@@ -569,7 +583,7 @@
                 <span>Avanzado</span>
               </div>
               <div class="skill-meter-track">
-                <div class="skill-meter-fill" style="--level: 88%"></div>
+                <div class="skill-meter-fill" style="--level: 70%"></div>
               </div>
             </div>
           </article>
@@ -584,7 +598,8 @@
             </div>
             <h3 class="skill-name">Rust</h3>
             <p class="skill-desc">
-              Desarrollo de software seguro en memoria sin recolector de basura, clave para herramientas de sistemas y ciberseguridad.
+              Desarrollo de software seguro en memoria sin recolector de basura, clave para herramientas de sistemas y
+              ciberseguridad.
             </p>
             <div class="skill-meter-wrap">
               <div class="skill-meter-labels">
@@ -592,7 +607,7 @@
                 <span>Sólido</span>
               </div>
               <div class="skill-meter-track">
-                <div class="skill-meter-fill" style="--level: 80%"></div>
+                <div class="skill-meter-fill" style="--level: 70%"></div>
               </div>
             </div>
           </article>
@@ -615,7 +630,7 @@
                 <span>Avanzado</span>
               </div>
               <div class="skill-meter-track">
-                <div class="skill-meter-fill" style="--level: 90%"></div>
+                <div class="skill-meter-fill" style="--level: 60%"></div>
               </div>
             </div>
           </article>
@@ -638,7 +653,7 @@
                 <span>Medio</span>
               </div>
               <div class="skill-meter-track">
-                <div class="skill-meter-fill" style="--level: 55%"></div>
+                <div class="skill-meter-fill" style="--level: 45%"></div>
               </div>
             </div>
           </article>
@@ -676,7 +691,8 @@
             </div>
             <h3 class="skill-name">PostgreSQL</h3>
             <p class="skill-desc">
-              Diseño relacional, consultas SQL avanzadas, integridad de datos y persistencia robusta para aplicaciones y servicios.
+              Diseño relacional, consultas SQL avanzadas, integridad de datos y persistencia robusta para aplicaciones y
+              servicios.
             </p>
             <div class="skill-meter-wrap">
               <div class="skill-meter-labels">
@@ -699,7 +715,8 @@
             </div>
             <h3 class="skill-name">Docker</h3>
             <p class="skill-desc">
-              Contenerización de aplicaciones, despliegue de servicios reproducibles, redes aisladas y laboratorios de pruebas.
+              Contenerización de aplicaciones, despliegue de servicios reproducibles, redes aisladas y laboratorios de
+              pruebas.
             </p>
             <div class="skill-meter-wrap">
               <div class="skill-meter-labels">
@@ -722,7 +739,8 @@
             </div>
             <h3 class="skill-name">Hipervisores &amp; VMware</h3>
             <p class="skill-desc">
-              Dominio en virtualización de sistemas e hipervisores (destacando VMware), gestión de máquinas virtuales, redes y snapshots.
+              Dominio en virtualización de sistemas e hipervisores (destacando VMware), gestión de máquinas virtuales,
+              redes y snapshots.
             </p>
             <div class="skill-meter-wrap">
               <div class="skill-meter-labels">
@@ -750,7 +768,8 @@
             </div>
             <h3 class="skill-name">Redes &amp; Ciberseguridad</h3>
             <p class="skill-desc">
-              Fundamentos de redes, endurecimiento de sistemas, buenas prácticas de seguridad y formación continua en el sector.
+              Fundamentos de redes, endurecimiento de sistemas, buenas prácticas de seguridad y formación continua en el
+              sector.
             </p>
             <div class="skill-meter-wrap">
               <div class="skill-meter-labels">
@@ -779,7 +798,8 @@
           <div class="section-title-row">
             <h2 class="section-title">Actitud &amp; <span class="serif-italic">valores humanos</span></h2>
             <p class="section-subtitle">
-              Pasa el cursor sobre cada tarjeta para desplegar las competencias transversales que definen mi forma de trabajar.
+              Pasa el cursor sobre cada tarjeta para desplegar las competencias transversales que definen mi forma de
+              trabajar.
             </p>
           </div>
         </div>
@@ -803,7 +823,8 @@
             <div class="comp-bottom">
               <h3 class="comp-title">Trabajo en equipo</h3>
               <p class="comp-detail">
-                Comunicación clara, escucha activa y coordinación eficaz en proyectos colaborativos de ingeniería y desarrollo.
+                Comunicación clara, escucha activa y coordinación eficaz en proyectos colaborativos de ingeniería y
+                desarrollo.
               </p>
             </div>
           </article>
@@ -824,7 +845,8 @@
             <div class="comp-bottom">
               <h3 class="comp-title">Responsabilidad</h3>
               <p class="comp-detail">
-                Compromiso constante con la calidad técnica, el cumplimiento de plazos y el rigor en cada entrega académica o personal.
+                Compromiso constante con la calidad técnica, el cumplimiento de plazos y el rigor en cada entrega
+                académica o personal.
               </p>
             </div>
           </article>
@@ -844,7 +866,8 @@
             <div class="comp-bottom">
               <h3 class="comp-title">Iniciativa</h3>
               <p class="comp-detail">
-                Curiosidad autodidacta para investigar tecnologías emergentes como Rust, Flutter y retos prácticos de seguridad informática.
+                Curiosidad autodidacta para investigar tecnologías emergentes como Rust, Flutter y retos prácticos de
+                seguridad informática.
               </p>
             </div>
           </article>
@@ -867,7 +890,8 @@
             <div class="comp-bottom">
               <h3 class="comp-title">Pensamiento crítico</h3>
               <p class="comp-detail">
-                Capacidad analítica forjada en el Diploma IB para descomponer problemas complejos, evaluar riesgos y diseñar soluciones óptimas.
+                Capacidad analítica forjada en el Diploma IB para descomponer problemas complejos, evaluar riesgos y
+                diseñar soluciones óptimas.
               </p>
             </div>
           </article>
@@ -889,7 +913,8 @@
             <div class="comp-bottom">
               <h3 class="comp-title">Adaptabilidad</h3>
               <p class="comp-detail">
-                Versatilidad para aprender con rapidez nuevos lenguajes, paradigmas, sistemas operativos y flujos de trabajo cambiantes.
+                Versatilidad para aprender con rapidez nuevos lenguajes, paradigmas, sistemas operativos y flujos de
+                trabajo cambiantes.
               </p>
             </div>
           </article>
@@ -910,7 +935,8 @@
             <div class="comp-bottom">
               <h3 class="comp-title">Prácticas en voluntariado</h3>
               <p class="comp-detail">
-                Experiencia activa en iniciativas solidarias, aportando empatía, compromiso social y vocación de servicio a la comunidad.
+                Experiencia activa en iniciativas solidarias, aportando empatía, compromiso social y vocación de
+                servicio a la comunidad.
               </p>
             </div>
           </article>
@@ -933,7 +959,8 @@
                 Construyamos el futuro <span class="serif-italic">digital</span> juntos.
               </h2>
               <p class="contact-copy">
-                Disponible para prácticas formativas, proyectos tecnológicos, iniciativas universitarias y colaboraciones
+                Disponible para prácticas formativas, proyectos tecnológicos, iniciativas universitarias y
+                colaboraciones
                 en desarrollo de software o ciberseguridad en Pamplona y en remoto.
               </p>
 
@@ -965,8 +992,8 @@
                     <span class="contact-tile-value">jiglesiasolloqui@gmail.com</span>
                   </span>
                 </a>
-                <button type="button" class="copy-chip" id="btn-copy-email"
-                  data-copy="jiglesiasolloqui@gmail.com" aria-label="Copiar dirección de correo electrónico">
+                <button type="button" class="copy-chip" id="btn-copy-email" data-copy="jiglesiasolloqui@gmail.com"
+                  aria-label="Copiar dirección de correo electrónico">
                   Copiar
                 </button>
               </div>
@@ -1036,7 +1063,6 @@
       <div class="footer-inner">
         <span>© 2026 Javier Iglesias Olloqui · Ingeniería Informática (UPNA) · Pamplona</span>
         <div class="footer-links">
-          <a href="mailto:iglesias.180520@e.unavarra.es" id="link-upna-email">Correo UPNA</a>
           <button type="button" class="back-top-btn" id="btn-back-top" aria-label="Volver arriba">
             <span>Subir</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"

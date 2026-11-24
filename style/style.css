@@ -1843,37 +1843,19 @@ button {
   max-width: 64ch;
 }
 
-/* Crisp Institution Logo Plates */
+/* Crisp Uniform Rounded-Rectangle Institution Logo Plates */
 .edu-logo-plate {
-  width: 96px;
-  height: 76px;
+  width: 108px;
+  height: 82px;
   border-radius: 14px;
   background: #ffffff;
   border: 1px solid hsla(210, 20%, 15%, 0.1);
-  padding: 0.5rem 0.65rem;
+  padding: 0.55rem;
   display: grid;
   place-items: center;
   box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
   transition: transform 0.45s var(--ease-spring), box-shadow 0.35s ease;
-}
-
-.edu-logo-plate--wide {
-  width: 112px;
-  height: 76px;
-  padding: 0.45rem 0.6rem;
-}
-
-.edu-logo-plate--round {
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  padding: 0.38rem;
-}
-
-.edu-logo-plate--tech {
-  background: var(--bg-elevated);
-  border-color: var(--border-medium);
-  color: var(--accent-warm);
 }
 
 .edu-card:hover .edu-logo-plate {
@@ -1884,11 +1866,6 @@ button {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.edu-logo-plate--round img {
-  border-radius: 50%;
-  object-fit: cover;
 }
 
 /* --------------------------------------------------------------------------
@@ -1970,8 +1947,8 @@ button {
 }
 
 .skill-icon-box {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   display: grid;
   place-items: center;
@@ -1983,10 +1960,27 @@ button {
               color 0.3s ease;
 }
 
+.skill-icon-box--logo {
+  background: #ffffff;
+  border-color: hsla(210, 20%, 15%, 0.1);
+  padding: 6px;
+}
+
+.skill-icon-box--logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .skill-card:hover .skill-icon-box {
   transform: rotate(-8deg) scale(1.1);
   background: var(--accent);
   color: var(--text-inverse);
+}
+
+.skill-card:hover .skill-icon-box--logo {
+  transform: rotate(-6deg) scale(1.1);
+  background: #ffffff;
 }
 
 .skill-icon-box svg {

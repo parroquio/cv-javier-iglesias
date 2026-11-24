@@ -141,7 +141,7 @@
     { type: "cmd", text: "ls ./lenguajes-y-herramientas" },
     {
       type: "badges",
-      items: ["C / C++", "Rust", "Python", "Dart", "Flutter", "Parallels", "AutoCAD"]
+      items: ["C / C++", "Rust", "Python", "Dart", "Flutter", "VMware", "Docker"]
     },
     {
       type: "status",

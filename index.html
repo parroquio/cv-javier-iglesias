@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8">
@@ -9,6 +9,19 @@
     content="Curriculum Vitae interactivo de Javier Iglesias Olloqui, estudiante de Ingeniería Informática en la Universidad Pública de Navarra (UPNA) con vocación de especialización en ciberseguridad, desarrollo de software (C/C++, Rust, Python, Flutter) y sistemas informáticos.">
   <meta name="author" content="Javier Iglesias Olloqui">
   <meta name="theme-color" content="#0c0f12">
+
+  <!-- Detect system color scheme (prefers-color-scheme) before first paint -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("cv-javier-theme"); } catch (e) {}
+      var systemTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      var theme = (saved === "light" || saved === "dark") ? saved : systemTheme;
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f8f5ef" : "#0c0f12");
+    })();
+  </script>
 
   <!-- Open Graph -->
   <meta property="og:title" content="Javier Iglesias Olloqui — Ingeniería Informática &amp; Ciberseguridad">
@@ -32,9 +45,12 @@
 </head>
 
 <body>
-  <!-- Architectural Entrance Curtain -->
+  <!-- Architectural Entrance Splash Screen (1 full second) -->
   <div class="page-curtain" aria-hidden="true">
-    <div class="curtain-monogram">JI<span>.</span></div>
+    <div class="curtain-inner">
+      <div class="curtain-monogram">JI<span>.</span></div>
+      <div class="curtain-loader"><span class="curtain-loader-fill"></span></div>
+    </div>
   </div>
 
   <!-- Native CSS Scroll-Driven Top Progress Bar -->
@@ -295,128 +311,115 @@
     </div>
 
     <!-- ====================================================================
-         SECTION 01 — SOBRE MÍ & ENFOQUE
+         SECTION 01 — SOBRE MÍ & ENFOQUE (Scrollytelling / Sticky Terminal)
          ==================================================================== -->
-    <section class="section" id="sobre-mi">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-meta">
-            <span class="section-index">01 // Acerca de mí</span>
-            <span class="section-rule" aria-hidden="true"></span>
+    <section class="section section--about-sticky" id="sobre-mi">
+      <div class="about-scroll-stage" id="about-scroll-stage">
+        <div class="about-sticky-frame">
+          <div class="container">
+            <div class="section-header reveal">
+              <div class="section-meta">
+                <span class="section-index">01 // Acerca de mí</span>
+                <span class="section-rule" aria-hidden="true"></span>
+              </div>
+              <div class="section-title-row">
+                <h2 class="section-title">Vocación técnica &amp; <span class="serif-italic">visión de futuro</span></h2>
+                <p class="section-subtitle">
+                  Desarrollo de software sólido, dominio de sistemas informáticos y pasión por la seguridad digital.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-grid">
+              <article class="spotlight-card about-narrative reveal" style="--delay: 80ms">
+                <div>
+                  <p class="about-lead">
+                    Estudiante de Ingeniería Informática en la Universidad Pública de Navarra (UPNA) con la voluntad de
+                    especializarme en <em>ciberseguridad</em> y construir tecnología fiable, eficiente y segura.
+                  </p>
+                  <p class="about-text">
+                    Dispongo de las competencias exigidas por la UPNA tanto en el <strong>desarrollo de software</strong>
+                    (desde lenguajes de bajo nivel y memoria segura como C/C++ y Rust hasta aplicaciones multiplataforma con
+                    Dart y Flutter) como en la <strong>administración y mantenimiento de sistemas informáticos</strong> y
+                    entornos virtualizados.
+                  </p>
+                </div>
+
+                <div class="focus-pillars">
+                  <div class="pillar-item">
+                    <div class="pillar-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="M9 12l2 2 4-4" />
+                      </svg>
+                    </div>
+                    <span class="pillar-title">Ciberseguridad</span>
+                    <span class="pillar-desc">Objetivo central de carrera: protección de redes, sistemas y código seguro.</span>
+                  </div>
+
+                  <div class="pillar-item">
+                    <div class="pillar-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <path d="M8 21h8M12 17v4" />
+                      </svg>
+                    </div>
+                    <span class="pillar-title">Software &amp; Apps</span>
+                    <span class="pillar-desc">Arquitectura limpia en C/C++, Rust, Python y desarrollo nativo con Flutter.</span>
+                  </div>
+
+                  <div class="pillar-item">
+                    <div class="pillar-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="8" rx="2" />
+                        <rect x="2" y="14" width="20" height="8" rx="2" />
+                        <line x1="6" y1="6" x2="6.01" y2="6" />
+                        <line x1="6" y1="18" x2="6.01" y2="18" />
+                      </svg>
+                    </div>
+                    <span class="pillar-title">Sistemas</span>
+                    <span class="pillar-desc">Alto dominio en mantenimiento, virtualización (Parallels) y entornos multi-OS.</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Scroll-Driven Interactive Typewriter Terminal Card -->
+              <aside class="terminal-card reveal" id="terminal-card" style="--delay: 160ms"
+                aria-label="Resumen técnico en formato consola">
+                <div class="terminal-bar">
+                  <div class="terminal-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="terminal-title">javier@upna:~/cv — zsh</span>
+                  <span class="terminal-scroll-status" id="terminal-scroll-status">Scroll · 0%</span>
+                </div>
+                <div class="terminal-progress-track" aria-hidden="true">
+                  <div class="terminal-progress-fill" id="terminal-progress-fill"></div>
+                </div>
+
+                <div class="terminal-body" id="terminal-body">
+                  <noscript>
+                    <div class="term-line is-shown"><span class="term-prompt">➜</span><span class="term-cmd">whoami --perfil</span></div>
+                    <div class="term-line is-shown"><span class="term-key">nombre:</span> <span class="term-val">"Javier Iglesias Olloqui"</span></div>
+                    <div class="term-line is-shown"><span class="term-key">ubicacion:</span> <span class="term-val">"Pamplona, Navarra (ES)"</span></div>
+                    <div class="term-line is-shown"><span class="term-key">grado:</span> <span class="term-val">"Ingeniería Informática @ UPNA"</span></div>
+                    <div class="term-line is-shown"><span class="term-key">especialidad_objetivo:</span> <span class="term-val">"Ciberseguridad"</span></div>
+                  </noscript>
+                </div>
+
+                <div class="terminal-footer">
+                  <span class="terminal-hint" id="terminal-hint">Desliza hacia abajo para ejecutar el comando</span>
+                  <button type="button" class="terminal-replay" id="btn-replay-terminal"
+                    aria-label="Repetir escritura de consola">
+                    ↻ Replay
+                  </button>
+                </div>
+              </aside>
+            </div>
           </div>
-          <div class="section-title-row">
-            <h2 class="section-title">Vocación técnica &amp; <span class="serif-italic">visión de futuro</span></h2>
-            <p class="section-subtitle">
-              Desarrollo de software sólido, dominio de sistemas informáticos y pasión por la seguridad digital.
-            </p>
-          </div>
-        </div>
-
-        <div class="about-grid">
-          <article class="spotlight-card about-narrative reveal" style="--delay: 80ms">
-            <div>
-              <p class="about-lead">
-                Estudiante de Ingeniería Informática en la Universidad Pública de Navarra (UPNA) con la voluntad de
-                especializarme en <em>ciberseguridad</em> y construir tecnología fiable, eficiente y segura.
-              </p>
-              <p class="about-text">
-                Dispongo de las competencias exigidas por la UPNA tanto en el <strong>desarrollo de software</strong>
-                (desde lenguajes de bajo nivel y memoria segura como C/C++ y Rust hasta aplicaciones multiplataforma con
-                Dart y Flutter) como en la <strong>administración y mantenimiento de sistemas informáticos</strong> y
-                entornos virtualizados.
-              </p>
-            </div>
-
-            <div class="focus-pillars">
-              <div class="pillar-item">
-                <div class="pillar-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="M9 12l2 2 4-4" />
-                  </svg>
-                </div>
-                <span class="pillar-title">Ciberseguridad</span>
-                <span class="pillar-desc">Objetivo central de carrera: protección de redes, sistemas y código seguro.</span>
-              </div>
-
-              <div class="pillar-item">
-                <div class="pillar-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <rect x="2" y="3" width="20" height="14" rx="2" />
-                    <path d="M8 21h8M12 17v4" />
-                  </svg>
-                </div>
-                <span class="pillar-title">Software &amp; Apps</span>
-                <span class="pillar-desc">Arquitectura limpia en C/C++, Rust, Python y desarrollo nativo con Flutter.</span>
-              </div>
-
-              <div class="pillar-item">
-                <div class="pillar-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="8" rx="2" />
-                    <rect x="2" y="14" width="20" height="8" rx="2" />
-                    <line x1="6" y1="6" x2="6.01" y2="6" />
-                    <line x1="6" y1="18" x2="6.01" y2="18" />
-                  </svg>
-                </div>
-                <span class="pillar-title">Sistemas</span>
-                <span class="pillar-desc">Alto dominio en mantenimiento, virtualización (Parallels) y entornos multi-OS.</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Animated Interactive Terminal Card -->
-          <aside class="terminal-card reveal" id="terminal-card" style="--delay: 180ms"
-            aria-label="Resumen técnico en formato consola">
-            <div class="terminal-bar">
-              <div class="terminal-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="terminal-title">javier@upna:~/cv — zsh</span>
-              <button type="button" class="terminal-replay" id="btn-replay-terminal"
-                aria-label="Repetir animación de consola">
-                ↻ Replay
-              </button>
-            </div>
-
-            <div class="terminal-body">
-              <div class="term-line" style="--step: 1">
-                <span class="term-prompt">➜</span><span class="term-cmd">whoami --perfil</span>
-              </div>
-              <div class="term-line" style="--step: 2">
-                <span class="term-key">nombre:</span> <span class="term-val">"Javier Iglesias Olloqui"</span>
-              </div>
-              <div class="term-line" style="--step: 3">
-                <span class="term-key">ubicacion:</span> <span class="term-val">"Pamplona, Navarra (ES)"</span>
-              </div>
-              <div class="term-line" style="--step: 4">
-                <span class="term-key">grado:</span> <span class="term-val">"Ingeniería Informática @ UPNA"</span>
-              </div>
-              <div class="term-line" style="--step: 5">
-                <span class="term-key">especialidad_objetivo:</span> <span class="term-val">"Ciberseguridad"</span>
-              </div>
-              <div class="term-line" style="--step: 6">
-                <span class="term-prompt">➜</span><span class="term-cmd">ls ./lenguajes-y-herramientas</span>
-              </div>
-              <div class="term-line" style="--step: 7">
-                <span class="term-badge">C / C++</span>
-                <span class="term-badge">Rust</span>
-                <span class="term-badge">Python</span>
-                <span class="term-badge">Dart</span>
-                <span class="term-badge">Flutter</span>
-                <span class="term-badge">Parallels</span>
-                <span class="term-badge">AutoCAD</span>
-              </div>
-              <div class="term-line" style="--step: 8">
-                <span class="term-prompt">➜</span><span class="term-cmd">status --disponibilidad</span>
-                <span class="term-val"> · Listo para nuevos retos </span><span class="term-cursor"
-                  aria-hidden="true"></span>
-              </div>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
@@ -457,8 +460,8 @@
                   ciberseguridad.
                 </p>
               </div>
-              <div class="edu-logo-plate">
-                <img src="img/logo-upna.svg" alt="Logo Universidad Pública de Navarra (UPNA)" width="180" height="90">
+              <div class="edu-logo-plate edu-logo-plate--wide">
+                <img src="img/logo%20upna.png" alt="Logo Universidad Pública de Navarra (UPNA)" width="1181" height="627">
               </div>
             </article>
           </div>
@@ -501,12 +504,9 @@
                   física, tecnología industrial y expresión gráfica técnica asistida por ordenador (AutoCAD).
                 </p>
               </div>
-              <div class="edu-logo-plate edu-logo-plate--tech" aria-hidden="true">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-                </svg>
+              <div class="edu-logo-plate">
+                <img src="img/logo%20colegio%20san%20ignacio.jpg" alt="Logo Colegio San Ignacio · Jesuitas Pamplona"
+                  width="277" height="277">
               </div>
             </article>
           </div>

@@ -1,38 +1,55 @@
 /**
  * Javier Iglesias Olloqui — Interactive Animated CV
- * Progressive Enhancement: Scroll Reveals, CSS Custom Property Drivers,
- * View-Transition Theme Toggle, Skill Filtering & Micro-Interactions.
+ * Progressive Enhancement: System Theme Detection + View Transitions,
+ * Sticky Scrollytelling Scroll-Driven Terminal Typewriter,
+ * Scroll Reveals, 3D Tilt, Spotlight Cards, Skill Filters & Copy-to-Clipboard.
  */
 (() => {
   const root = document.documentElement;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. THEME MANAGEMENT + CIRCULAR VIEW TRANSITION
+     1. THEME MANAGEMENT (SYSTEM DEFAULT + LIVE OS SYNC + VIEW TRANSITION)
      ------------------------------------------------------------------------ */
   const THEME_KEY = "cv-javier-theme";
   const themeBtn = document.getElementById("btn-theme-toggle");
+  const systemLightQuery = window.matchMedia("(prefers-color-scheme: light)");
 
-  const applyTheme = (theme) => {
+  const getSavedTheme = () => {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const applyTheme = (theme, persist = false) => {
     root.setAttribute("data-theme", theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute("content", theme === "light" ? "#f8f5ef" : "#0c0f12");
     }
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      /* Ignore storage restrictions */
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch {
+        /* Ignore storage restrictions */
+      }
     }
   };
 
-  try {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === "light" || saved === "dark") {
-      applyTheme(saved);
-    }
-  } catch {
-    /* Default dark theme */
+  // Initialize from saved override or system preference
+  const initialTheme = getSavedTheme() || (systemLightQuery.matches ? "light" : "dark");
+  applyTheme(initialTheme, false);
+
+  // Stay in sync with OS theme changes if user hasn't manually overridden it
+  if (systemLightQuery.addEventListener) {
+    systemLightQuery.addEventListener("change", (e) => {
+      if (!getSavedTheme()) {
+        applyTheme(e.matches ? "light" : "dark", false);
+      }
+    });
   }
 
   if (themeBtn) {
@@ -41,7 +58,7 @@
       const next = current === "dark" ? "light" : "dark";
 
       if (!document.startViewTransition || prefersReducedMotion) {
-        applyTheme(next);
+        applyTheme(next, true);
         return;
       }
 
@@ -54,24 +71,26 @@
       );
 
       const transition = document.startViewTransition(() => {
-        applyTheme(next);
+        applyTheme(next, true);
       });
 
-      transition.ready.then(() => {
-        root.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`
-            ]
-          },
-          {
-            duration: 560,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)"
-          }
-        );
-      }).catch(() => {});
+      transition.ready
+        .then(() => {
+          root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`
+              ]
+            },
+            {
+              duration: 560,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)"
+            }
+          );
+        })
+        .catch(() => {});
     });
   }
 
@@ -104,7 +123,174 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. HEADER STATE, SCROLL PROGRESS FALLBACK & ACTIVE SECTION NAV
+     3. STICKY SCROLLYTELLING — SCROLL-DRIVEN TERMINAL TYPEWRITER
+     ------------------------------------------------------------------------ */
+  const aboutStage = document.getElementById("about-scroll-stage");
+  const terminalBody = document.getElementById("terminal-body");
+  const terminalFill = document.getElementById("terminal-progress-fill");
+  const terminalStatus = document.getElementById("terminal-scroll-status");
+  const terminalHint = document.getElementById("terminal-hint");
+  const replayBtn = document.getElementById("btn-replay-terminal");
+
+  const TERMINAL_SCRIPT = [
+    { type: "cmd", text: "whoami --perfil" },
+    { type: "kv", key: "nombre:", val: ' "Javier Iglesias Olloqui"' },
+    { type: "kv", key: "ubicacion:", val: ' "Pamplona, Navarra (ES)"' },
+    { type: "kv", key: "grado:", val: ' "Ingeniería Informática @ UPNA"' },
+    { type: "kv", key: "especialidad_objetivo:", val: ' "Ciberseguridad"' },
+    { type: "cmd", text: "ls ./lenguajes-y-herramientas" },
+    {
+      type: "badges",
+      items: ["C / C++", "Rust", "Python", "Dart", "Flutter", "Parallels", "AutoCAD"]
+    },
+    {
+      type: "status",
+      cmd: "status --disponibilidad",
+      val: " · Listo para nuevos retos"
+    }
+  ];
+
+  const getLineWeight = (line) => {
+    if (line.type === "cmd") return line.text.length;
+    if (line.type === "kv") return line.key.length + line.val.length;
+    if (line.type === "badges") return line.items.length * 4;
+    if (line.type === "status") return line.cmd.length + line.val.length;
+    return 0;
+  };
+
+  const TOTAL_UNITS = TERMINAL_SCRIPT.reduce((acc, line) => acc + getLineWeight(line), 0);
+  let lastRenderedUnits = -1;
+  let replayRaf = null;
+
+  const escapeHtml = (str) =>
+    str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const renderTerminalAt = (progress) => {
+    if (!terminalBody) return;
+    const clamped = Math.min(Math.max(progress, 0), 1);
+    const units = Math.round(clamped * TOTAL_UNITS);
+
+    if (terminalFill) {
+      terminalFill.style.transform = `scaleX(${clamped.toFixed(4)})`;
+    }
+
+    const pct = Math.round(clamped * 100);
+    if (terminalStatus) {
+      terminalStatus.textContent = pct >= 100 ? "Listo · 100%" : `Scroll · ${pct}%`;
+    }
+    if (terminalHint) {
+      if (pct <= 2) {
+        terminalHint.textContent = "Desliza hacia abajo para ejecutar el comando";
+      } else if (pct < 100) {
+        terminalHint.textContent = "Sigue haciendo scroll para escribir...";
+      } else {
+        terminalHint.textContent = "Comando ejecutado · Continúa bajando";
+      }
+    }
+
+    if (units === lastRenderedUnits) return;
+    lastRenderedUnits = units;
+
+    if (units === 0) {
+      terminalBody.innerHTML =
+        '<div class="term-line"><span class="term-prompt">➜</span><span class="term-cursor" aria-hidden="true"></span></div>';
+      return;
+    }
+
+    let remaining = units;
+    const htmlParts = [];
+
+    for (let i = 0; i < TERMINAL_SCRIPT.length; i += 1) {
+      const line = TERMINAL_SCRIPT[i];
+      const weight = getLineWeight(line);
+      if (remaining <= 0) break;
+
+      const take = Math.min(remaining, weight);
+      const isLastActive = remaining <= weight;
+      const cursor = isLastActive ? '<span class="term-cursor" aria-hidden="true"></span>' : "";
+
+      if (line.type === "cmd") {
+        const txt = escapeHtml(line.text.slice(0, take));
+        htmlParts.push(
+          `<div class="term-line"><span class="term-prompt">➜</span><span class="term-cmd">${txt}</span>${cursor}</div>`
+        );
+      } else if (line.type === "kv") {
+        const keyPart = escapeHtml(line.key.slice(0, Math.min(take, line.key.length)));
+        const valChars = Math.max(0, take - line.key.length);
+        const valPart = escapeHtml(line.val.slice(0, valChars));
+        htmlParts.push(
+          `<div class="term-line"><span class="term-key">${keyPart}</span><span class="term-val">${valPart}</span>${cursor}</div>`
+        );
+      } else if (line.type === "badges") {
+        const count = Math.min(line.items.length, Math.ceil(take / 4));
+        const badges = line.items
+          .slice(0, count)
+          .map((item) => `<span class="term-badge">${escapeHtml(item)}</span>`)
+          .join("");
+        htmlParts.push(`<div class="term-line">${badges}${cursor}</div>`);
+      } else if (line.type === "status") {
+        const cmdPart = escapeHtml(line.cmd.slice(0, Math.min(take, line.cmd.length)));
+        const valChars = Math.max(0, take - line.cmd.length);
+        const valPart = escapeHtml(line.val.slice(0, valChars));
+        htmlParts.push(
+          `<div class="term-line"><span class="term-prompt">➜</span><span class="term-cmd">${cmdPart}</span><span class="term-val">${valPart}</span>${cursor}</div>`
+        );
+      }
+
+      remaining -= weight;
+    }
+
+    terminalBody.innerHTML = htmlParts.join("");
+  };
+
+  const updateTerminalFromScroll = () => {
+    if (!aboutStage || !terminalBody) return;
+    if (prefersReducedMotion) {
+      renderTerminalAt(1);
+      return;
+    }
+    if (replayRaf !== null) return;
+
+    const rect = aboutStage.getBoundingClientRect();
+    const scrollable = aboutStage.offsetHeight - window.innerHeight;
+
+    let progress = 0;
+    if (scrollable > 120 && window.innerWidth > 1024) {
+      // Desktop sticky scroll pinning: 0 when stage hits top, 1 when stage finishes
+      progress = -rect.top / scrollable;
+    } else {
+      // Mobile / tablet smooth viewport progress fallback
+      progress = (window.innerHeight * 0.78 - rect.top) / (window.innerHeight * 0.72);
+    }
+
+    renderTerminalAt(progress);
+  };
+
+  if (replayBtn && terminalBody) {
+    replayBtn.addEventListener("click", () => {
+      if (replayRaf !== null) {
+        cancelAnimationFrame(replayRaf);
+        replayRaf = null;
+      }
+      lastRenderedUnits = -1;
+      const startTime = performance.now();
+      const duration = 2200;
+
+      const step = (now) => {
+        const t = Math.min((now - startTime) / duration, 1);
+        renderTerminalAt(t);
+        if (t < 1) {
+          replayRaf = requestAnimationFrame(step);
+        } else {
+          replayRaf = null;
+        }
+      };
+      replayRaf = requestAnimationFrame(step);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. HEADER STATE, SCROLL PROGRESS FALLBACK & ACTIVE SECTION NAV
      ------------------------------------------------------------------------ */
   const siteHeader = document.getElementById("site-header");
   const scrollProgress = document.getElementById("scroll-progress");
@@ -139,12 +325,19 @@
       link.classList.toggle("is-active", target === `#${activeId}`);
     });
 
+    // Drive scrollytelling terminal typewriter
+    updateTerminalFromScroll();
+
     ticking = false;
   };
 
   window.addEventListener(
     "scroll",
     () => {
+      if (replayRaf !== null) {
+        cancelAnimationFrame(replayRaf);
+        replayRaf = null;
+      }
       if (!ticking) {
         window.requestAnimationFrame(updateOnScroll);
         ticking = true;
@@ -152,10 +345,11 @@
     },
     { passive: true }
   );
+  window.addEventListener("resize", updateOnScroll, { passive: true });
   updateOnScroll();
 
   /* ------------------------------------------------------------------------
-     4. INTERSECTION OBSERVER — STAGGERED SCROLL REVEALS
+     5. INTERSECTION OBSERVER — STAGGERED SCROLL REVEALS
      ------------------------------------------------------------------------ */
   const revealElements = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
@@ -180,7 +374,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. POINTER INTERACTIONS: 3D HERO STAGE, SPOTLIGHT CARDS & MAGNETIC BTNS
+     6. POINTER INTERACTIONS: 3D HERO STAGE, SPOTLIGHT CARDS & MAGNETIC BTNS
      ------------------------------------------------------------------------ */
   if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
     // 3D Hero Portrait Tilt
@@ -227,7 +421,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. INTERACTIVE SKILL CATEGORY FILTER
+     7. INTERACTIVE SKILL CATEGORY FILTER
      ------------------------------------------------------------------------ */
   const filterBtns = document.querySelectorAll(".filter-btn");
   const skillCards = document.querySelectorAll(".skill-card");
@@ -249,7 +443,6 @@
         card.classList.remove("is-filtering-in");
         if (match) {
           card.classList.remove("is-filtered-out");
-          // Trigger reflow for smooth CSS pop-in
           void card.offsetWidth;
           card.classList.add("is-filtering-in");
         } else {
@@ -260,7 +453,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. KINETIC COMPETENCIES ACCORDION MEMORY
+     8. KINETIC COMPETENCIES ACCORDION MEMORY
      ------------------------------------------------------------------------ */
   const compPanels = document.querySelectorAll(".comp-panel");
   const activatePanel = (target) => {
@@ -274,20 +467,6 @@
     panel.addEventListener("focus", () => activatePanel(panel));
     panel.addEventListener("click", () => activatePanel(panel));
   });
-
-  /* ------------------------------------------------------------------------
-     8. TERMINAL REPLAY BUTTON
-     ------------------------------------------------------------------------ */
-  const replayBtn = document.getElementById("btn-replay-terminal");
-  const terminalCard = document.getElementById("terminal-card");
-
-  if (replayBtn && terminalCard) {
-    replayBtn.addEventListener("click", () => {
-      terminalCard.classList.remove("is-visible", "is-replaying");
-      void terminalCard.offsetWidth;
-      terminalCard.classList.add("is-replaying");
-    });
-  }
 
   /* ------------------------------------------------------------------------
      9. ONE-CLICK EMAIL COPY & BACK TO TOP

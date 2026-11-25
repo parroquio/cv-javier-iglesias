@@ -325,6 +325,8 @@
     }
   };
 
+  const terminalCardEl = document.getElementById("terminal-card");
+
   const updateTerminalFromScroll = () => {
     if (!aboutStage || !terminalBody) return;
     if (prefersReducedMotion) {
@@ -340,8 +342,11 @@
     if (scrollable > 120 && window.innerWidth > 1024) {
       // Desktop sticky scroll pinning: 0 when stage hits top, 1 when stage finishes
       progress = -rect.top / scrollable;
+    } else if (terminalCardEl) {
+      // Mobile / tablet smooth viewport progress driven by the terminal card position
+      const cardRect = terminalCardEl.getBoundingClientRect();
+      progress = (window.innerHeight * 0.92 - cardRect.top) / (window.innerHeight * 0.58);
     } else {
-      // Mobile / tablet smooth viewport progress fallback
       progress = (window.innerHeight * 0.78 - rect.top) / (window.innerHeight * 0.72);
     }
 

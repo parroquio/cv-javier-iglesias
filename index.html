@@ -377,42 +377,46 @@
               </article>
 
               <!-- Scroll-Driven Interactive Typewriter Terminal Card -->
-              <aside class="terminal-card reveal" id="terminal-card" style="--delay: 160ms"
-                aria-label="Resumen técnico en formato consola">
-                <div class="terminal-bar">
-                  <div class="terminal-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <span class="terminal-title">javier@upna:~/cv — zsh</span>
-                  <span class="terminal-scroll-status" id="terminal-scroll-status">Scroll · 0%</span>
-                </div>
-                <div class="terminal-progress-track" aria-hidden="true">
-                  <div class="terminal-progress-fill" id="terminal-progress-fill"></div>
-                </div>
+              <div class="terminal-scroll-stage" id="terminal-scroll-stage">
+                <div class="terminal-sticky-frame" id="terminal-sticky-frame">
+                  <aside class="terminal-card reveal" id="terminal-card" style="--delay: 160ms"
+                    aria-label="Resumen técnico en formato consola">
+                    <div class="terminal-bar">
+                      <div class="terminal-dots" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                      </div>
+                      <span class="terminal-title">javier@upna:~/cv — zsh</span>
+                      <span class="terminal-scroll-status" id="terminal-scroll-status">Scroll · 0%</span>
+                    </div>
+                    <div class="terminal-progress-track" aria-hidden="true">
+                      <div class="terminal-progress-fill" id="terminal-progress-fill"></div>
+                    </div>
 
-                <div class="terminal-body" id="terminal-body">
-                  <noscript>
-                    <div class="term-line is-shown"><span class="term-prompt">➜</span><span class="term-cmd">whoami
-                        --perfil</span></div>
-                    <div class="term-line is-shown"><span class="term-key">nombre:</span> <span class="term-val">"Javier
-                        Iglesias Olloqui"</span></div>
-                    <div class="term-line is-shown"><span class="term-key">ubicacion:</span> <span
-                        class="term-val">"Pamplona, Navarra (ES)"</span></div>
-                    <div class="term-line is-shown"><span class="term-key">grado:</span> <span
-                        class="term-val">"Ingeniería Informática @ UPNA"</span></div>
-                    <div class="term-line is-shown"><span class="term-key">especialidad_objetivo:</span> <span
-                        class="term-val">"Ciberseguridad"</span></div>
-                  </noscript>
-                </div>
+                    <div class="terminal-body" id="terminal-body">
+                      <noscript>
+                        <div class="term-line is-shown"><span class="term-prompt">➜</span><span class="term-cmd">whoami
+                            --perfil</span></div>
+                        <div class="term-line is-shown"><span class="term-key">nombre:</span> <span class="term-val">"Javier
+                            Iglesias Olloqui"</span></div>
+                        <div class="term-line is-shown"><span class="term-key">ubicacion:</span> <span
+                            class="term-val">"Pamplona, Navarra (ES)"</span></div>
+                        <div class="term-line is-shown"><span class="term-key">grado:</span> <span
+                            class="term-val">"Ingeniería Informática @ UPNA"</span></div>
+                        <div class="term-line is-shown"><span class="term-key">especialidad_objetivo:</span> <span
+                            class="term-val">"Ciberseguridad"</span></div>
+                      </noscript>
+                    </div>
 
-                <div class="terminal-footer">
-                  <span class="terminal-hint" id="terminal-hint">Desliza hacia abajo para ejecutar el comando</span>
-                  <button type="button" class="terminal-replay" id="btn-replay-terminal"
-                    aria-label="Repetir escritura de consola">
-                    ↻ Replay
-                  </button>
+                    <div class="terminal-footer">
+                      <span class="terminal-hint" id="terminal-hint">Desliza hacia abajo para ejecutar el comando</span>
+                      <button type="button" class="terminal-replay" id="btn-replay-terminal"
+                        aria-label="Repetir escritura de consola">
+                        ↻ Replay
+                      </button>
+                    </div>
+                  </aside>
                 </div>
-              </aside>
+              </div>
             </div>
           </div>
         </div>

@@ -1537,6 +1537,16 @@ button {
 }
 
 /* Scroll-Driven Interactive Typewriter Terminal Window */
+.terminal-scroll-stage,
+.terminal-sticky-frame {
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-sticky-frame {
+  flex: 1;
+}
+
 .terminal-card {
   background: hsl(212, 24%, 7.5%);
   color: hsl(42, 20%, 92%);
@@ -1547,6 +1557,7 @@ button {
   flex-direction: column;
   overflow: hidden;
   min-height: 320px;
+  flex: 1;
 }
 
 .terminal-bar {
@@ -2468,7 +2479,7 @@ button {
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   .section--about-sticky {
-    padding: clamp(4.2rem, 8vw, 6rem) 0;
+    padding: clamp(4.2rem, 8vw, 6rem) 0 1rem;
   }
 
   .about-scroll-stage {
@@ -2477,8 +2488,31 @@ button {
 
   .about-sticky-frame {
     position: static;
+    height: auto;
     min-height: auto;
     padding: 0;
+  }
+
+  .terminal-scroll-stage {
+    position: relative;
+    min-height: 220svh;
+  }
+
+  .terminal-sticky-frame {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4.5rem 0 1.5rem;
+    flex: none;
+  }
+
+  .terminal-card {
+    flex: none;
+    width: 100%;
   }
 
   .hero-grid,

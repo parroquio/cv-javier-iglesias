@@ -126,6 +126,8 @@
      3. STICKY SCROLLYTELLING — SCROLL-DRIVEN TERMINAL TYPEWRITER
      ------------------------------------------------------------------------ */
   const aboutStage = document.getElementById("about-scroll-stage");
+  const terminalStage = document.getElementById("terminal-scroll-stage");
+  const terminalStickyFrame = document.getElementById("terminal-sticky-frame");
   const terminalBody = document.getElementById("terminal-body");
   const terminalFill = document.getElementById("terminal-progress-fill");
   const terminalStatus = document.getElementById("terminal-scroll-status");
@@ -333,15 +335,22 @@
     }
     if (replayRaf !== null) return;
 
-    const rect = aboutStage.getBoundingClientRect();
-    const scrollable = aboutStage.offsetHeight - window.innerHeight;
+    const isMobileLayout = window.innerWidth <= 1024;
+    const activeStage = isMobileLayout && terminalStage ? terminalStage : aboutStage;
+    const activeFrameHeight =
+      isMobileLayout && terminalStickyFrame
+        ? terminalStickyFrame.offsetHeight
+        : window.innerHeight;
+
+    const rect = activeStage.getBoundingClientRect();
+    const scrollable = activeStage.offsetHeight - activeFrameHeight;
 
     let progress = 0;
-    if (scrollable > 120 && window.innerWidth > 1024) {
-      // Desktop sticky scroll pinning: 0 when stage hits top, 1 when stage finishes
+    if (scrollable > 80) {
+      // Sticky scroll pinning: 0 when stage hits top (terminal centered), 1 when stage finishes
       progress = -rect.top / scrollable;
     } else {
-      // Mobile / tablet smooth viewport progress fallback
+      // Short landscape viewport fallback
       progress = (window.innerHeight * 0.78 - rect.top) / (window.innerHeight * 0.72);
     }
 

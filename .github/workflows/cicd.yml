@@ -1,0 +1,43 @@
+name: CI/CD del CV Personal
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validar codigo HTML
+        run: |
+          npm install -g htmlhint
+          htmlhint "**/*.html"
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v4
+      - name: Subir los archivos del CV
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Desplegar en la web
+        id: deployment
+        uses: actions/deploy-pages@v4

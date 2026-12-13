@@ -22,22 +22,3 @@ jobs:
         run: |
           npm install -g htmlhint
           htmlhint "**/*.html"
-  deploy:
-    needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Descargar el codigo
-        uses: actions/checkout@v4
-      - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v4
-      - name: Subir los archivos del CV
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-      - name: Desplegar en la web
-        id: deployment
-        uses: actions/deploy-pages@v4
